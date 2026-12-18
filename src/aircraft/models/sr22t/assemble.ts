@@ -9,6 +9,46 @@ import { isMesh } from '../../mesh';
 import type { Airframe, AssemblyContext } from '../../runtime';
 import { cirrusRig, prepareCirrusWings } from './paint';
 
+/** Hide the old metallic G7 imprint beneath the painted tail roundels. */
+function tailRoundelMetalness(source: THREE.Texture, bag: DisposableBag): THREE.Texture {
+  const image = source.image as CanvasImageSource & { width: number; height: number };
+  if (typeof document === 'undefined' || !image?.width || !image.height) return source;
+  const canvas = document.createElement('canvas');
+  canvas.width = image.width;
+  canvas.height = image.height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return source;
+  ctx.drawImage(image, 0, 0);
+  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  for (const port of [true, false]) {
+    const v = port ? 0.985 : 0.65;
+    const cx = port ? 0.891 : 0.109;
+    const cy = 1 - v + 0.31 * (1 - (0.943 + 0.54) / 2.15);
+    const radius = 0.038;
+    for (
+      let y = Math.floor((cy - radius) * canvas.height);
+      y <= (cy + radius) * canvas.height;
+      y++
+    ) {
+      for (
+        let x = Math.floor((cx - radius) * canvas.width);
+        x <= (cx + radius) * canvas.width;
+        x++
+      ) {
+        if ((x / canvas.width - cx) ** 2 + (y / canvas.height - cy) ** 2 <= radius ** 2) {
+          pixels.data[(y * canvas.width + x) * 4 + 2] = 0;
+        }
+      }
+    }
+  }
+  ctx.putImageData(pixels, 0, 0);
+  const texture = bag.track(new THREE.CanvasTexture(canvas));
+  texture.flipY = false;
+  texture.colorSpace = THREE.NoColorSpace;
+  texture.anisotropy = source.anisotropy;
+  return texture;
+}
+
 function applyAircraftWetnessAndCanopyLook(
   materials: ConfiguredAircraftMaterials,
   cameraMode: CameraMode,
@@ -111,6 +151,11 @@ export async function assemble(context: AssemblyContext<'sr22t'>): Promise<Airfr
     },
     bag,
   );
+  const tailMetalness = tailRoundelMetalness(fuselageArm, bag);
+  for (const material of materials.fuselagePaintMaterials) {
+    material.metalnessMap = tailMetalness;
+    material.needsUpdate = true;
+  }
   if (!cockpit) {
     // Keep startup responsive from exterior cameras. The neutral atlas remains usable offline.
     void loadCockpit()
