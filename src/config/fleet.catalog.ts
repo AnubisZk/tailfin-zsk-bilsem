@@ -56,7 +56,7 @@ export const FLEET = {
   sr22t: {
     manufacturer: 'Cirrus',
     model: 'SR22T G7',
-    tag: 'N227SR',
+    tag: 'TC-BLS',
     family: 'piston',
     action: null,
     span: 11.67,
@@ -84,7 +84,7 @@ export const FLEET = {
   'a350-1000': {
     manufacturer: 'Airbus',
     model: 'A350-1000',
-    tag: 'N350FX',
+    tag: 'TC-AEB',
     family: 'widebody',
     action: null,
     span: 64.75,

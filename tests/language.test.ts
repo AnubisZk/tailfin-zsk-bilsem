@@ -41,7 +41,7 @@ describe('Interface language', () => {
   it('skips invalid and unsupported browser languages and falls back to English', () => {
     expect(resolveLocale(['not_a_tag', 'th-TH', 'pl-PL', 'it'])).toBe('pl');
     expect(resolveLocale([])).toBe('en');
-    expect(resolveLocale(['sv', 'tr'])).toBe('en');
+    expect(resolveLocale(['sv', 'tr'])).toBe('tr');
   });
 
   it.each([{}, null, 'auto', 'constructor', '__proto__', 'zh-HK', 42])(

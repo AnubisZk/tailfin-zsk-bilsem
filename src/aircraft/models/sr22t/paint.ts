@@ -3,6 +3,7 @@ import { DecalGeometry } from 'three/examples/jsm/geometries/DecalGeometry.js';
 import * as THREE from 'three/webgpu';
 import { racingColors } from '../../paint-patterns';
 import { lettering, sponsor } from '../../markings';
+import { drawClubLogo } from '../../club-logo';
 import { isMesh } from '../../mesh';
 import { LIVERIES, type AircraftFinish } from '@/config/liveries.catalog';
 import type { PaintRig, Surface } from '../../flight-livery';
@@ -85,7 +86,7 @@ export function prepareCirrusWings(root: THREE.Object3D, bag: DisposableBag) {
     atlas.needsUpdate = true;
   }
   for (const side of [-1, 1]) {
-    const name = side < 0 ? 'GitHub_livery' : 'X_livery';
+    const name = 'GitHub_livery';
     const mat = bag.track(
       new THREE.MeshPhysicalMaterial({
         color: 0xffffff,
@@ -124,6 +125,39 @@ export function prepareCirrusWings(root: THREE.Object3D, bag: DisposableBag) {
       root.add(sticker);
     }
   }
+  for (const side of [-1, 1]) {
+    const mat = bag.track(
+      new THREE.MeshPhysicalMaterial({
+        name: 'WingClub_livery',
+        transparent: true,
+        roughness: 0.5,
+        polygonOffset: true,
+        polygonOffsetFactor: -5,
+        polygonOffsetUnits: -5,
+        depthWrite: false,
+      }),
+    );
+    for (const mesh of wings) {
+      const geometry = new DecalGeometry(
+        mesh,
+        new THREE.Vector3(side * 1.2, 0.18, 0.22),
+        new THREE.Euler(-Math.PI / 2, 0, 0),
+        new THREE.Vector3(0.58, 0.58, 0.9),
+      );
+      const normal = geometry.getAttribute('normal');
+      const top: number[] = [];
+      for (let i = 0; i < normal.count; i += 3)
+        if (normal.getY(i) > 0.64) top.push(i, i + 1, i + 2);
+      if (!top.length) {
+        geometry.dispose();
+        continue;
+      }
+      geometry.setIndex(top);
+      const sticker = new THREE.Mesh(bag.track(geometry), mat);
+      sticker.name = 'WingClub_livery';
+      root.add(sticker);
+    }
+  }
 }
 
 export function cirrusRig(original: CanvasImageSource, model: string): PaintRig {
@@ -145,6 +179,18 @@ export function cirrusRig(original: CanvasImageSource, model: string): PaintRig 
       ],
       ['GitHub_livery', wing('github')],
       ['X_livery', wing('x')],
+      [
+        'WingClub_livery',
+        {
+          width: 512,
+          height: 512,
+          flipY: true,
+          draw: (c) => {
+            c.clearRect(0, 0, 512, 512);
+            drawClubLogo(c, 512);
+          },
+        },
+      ],
     ]),
   };
 }

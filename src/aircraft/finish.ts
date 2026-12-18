@@ -1,7 +1,7 @@
 import type { AircraftId } from '@/contracts';
 import { FLEET } from '@/config/fleet.catalog';
 import {
-  CREATOR,
+  CLUB_MARKS,
   type AircraftFinish,
   type Insignia,
   type Marking,
@@ -13,7 +13,7 @@ export const MARKS = ['airline', 'github', 'x'] as const;
 export type Mark = keyof Insignia;
 
 export function factoryFinish(id: AircraftId): AircraftFinish {
-  return { livery: FLEET[id].liveries[0], ...CREATOR };
+  return { livery: FLEET[id].liveries[0], ...CLUB_MARKS };
 }
 
 export function cleanMark(field: Mark, text: string): string {
@@ -40,7 +40,7 @@ export function validMark(field: Mark, value: string): boolean {
 
 function parseMark(field: Mark, raw: unknown): Marking {
   if (!isRecord(raw) || typeof raw['visible'] !== 'boolean' || typeof raw['text'] !== 'string')
-    return CREATOR[field];
+    return CLUB_MARKS[field];
   const text = raw['text'];
   // Never turn an invalid handle into somebody else's visible account.
   if (!validMark(field, text)) return { visible: false, text: '' };

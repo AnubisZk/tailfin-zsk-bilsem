@@ -11,7 +11,7 @@ const FlightDeck = lazy(() => import('@/app/FlightDeck'));
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing Tailfin mount point');
 const session = await createLanguageSession({
-  saved: preferences.language.read(),
+  saved: preferences.language.read() === 'auto' ? 'tr' : preferences.language.read(),
   languages: navigator.languages,
   save: preferences.language.write,
 });

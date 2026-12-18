@@ -249,7 +249,7 @@ def generate_fuselage_livery_textures() -> None:
         reg_u = 0.568 if not flip_u else (1.0 - 0.674)
         stamp_sdf_text(
             text_dark,
-            "N227SR",
+            "TC-BLS",
             reg_u,
             reg_v,
             char_w_u=0.0126,

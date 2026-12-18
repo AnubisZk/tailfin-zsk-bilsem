@@ -19,9 +19,9 @@ describe('Aircraft finishes', () => {
     for (const id of Object.keys(FLEET) as AircraftId[]) {
       const finish = factoryFinish(id);
       expect(finish.livery).toBe(FLEET[id].liveries[0]);
-      expect(finish.airline).toEqual({ text: 'FELIX YANG', visible: true });
-      expect(finish.github).toEqual({ text: 'felixpy', visible: true });
-      expect(finish.x).toEqual({ text: 'gofelixpy', visible: true });
+      expect(finish.airline).toEqual({ text: 'ALTIEYLÜL BİLSEM', visible: true });
+      expect(finish.github).toEqual({ text: 'ZSKpowered', visible: true });
+      expect(finish.x).toEqual({ text: '', visible: false });
       expect(readFinish(id, [])).toEqual(finish);
       expect(readFinish(id, { livery: '__proto__', airline: { text: 12, visible: true } })).toEqual(
         finish,

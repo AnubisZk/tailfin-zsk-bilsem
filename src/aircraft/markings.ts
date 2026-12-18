@@ -1,6 +1,7 @@
 import { TAILFIN_SYMBOL, TAILFIN_TRAIL } from '@/config/brand';
-import { CREATOR, TAILFIN_MARKS, type Marking } from '@/config/liveries.catalog';
+import { CLUB_MARKS, CREATOR, TAILFIN_MARKS, type Marking } from '@/config/liveries.catalog';
 import { fillGlyph, monogram, nameplate } from './felix-signature';
+import { drawClubRoundel } from './club-logo';
 import { GITHUB_MARK_PATH } from './github-mark';
 import { fitLettering } from './lettering';
 import { tailLetters } from './finish';
@@ -40,10 +41,13 @@ export function emblem(
   h: number,
   ink: string,
   accent: string,
+  textureAspect = 1,
 ) {
   if (!mark.visible) return;
   const name = mark.text.toUpperCase();
   if (name === CREATOR.airline.text) return monogram(c, x, y, w, h, ink, accent);
+  if (name === CLUB_MARKS.airline.text && drawClubRoundel(c, x, y, w, h, accent, textureAspect))
+    return;
   if (name !== TAILFIN_MARKS.airline.text)
     return lettering(c, tailLetters(name), x, y, w, h * 0.76, ink, true);
   c.save();
@@ -113,6 +117,20 @@ export function sponsor(
     showWord ? 2.41 : 5.7 - diameter,
     (ctx.measureText(label).width / 100) * 1.09,
   );
+  if (service === 'github' && mark.text === CLUB_MARKS.github.text) {
+    // A brand name, not a GitHub account: letter it alone, without the GitHub badge.
+    lettering(
+      ctx,
+      label,
+      0,
+      0,
+      Math.min(5.4, (ctx.measureText(label).width / 100) * 1.09),
+      0.76,
+      ink,
+    );
+    ctx.restore();
+    return;
+  }
   const group = diameter + 0.21 + span + (showWord ? 2.37 : 0);
   ctx.translate(-group / 2, 0);
   ctx.save();

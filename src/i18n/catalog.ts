@@ -16,6 +16,7 @@ export interface LanguagePack {
 
 export const english: LanguagePack = { messages, places: {} };
 export const packs: Record<Locale, () => Promise<LanguagePack>> = {
+  tr: () => import('./messages/tr'),
   en: async () => english,
   'zh-CN': () => import('./messages/zh-cn'),
   'zh-TW': () => import('./messages/zh-tw'),

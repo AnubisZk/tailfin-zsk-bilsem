@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs';
+import { CLUB_LOGO_ASSET } from '@/config/liveries.catalog';
 import { basename, extname } from 'node:path';
 import { BoxGeometry, Vector3, type BufferGeometry } from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
@@ -64,6 +65,7 @@ describe('Flight assets', () => {
       ...artwork,
       ...recordings,
       AUDIO_CREDITS,
+      CLUB_LOGO_ASSET,
     ]);
     const formats = new Set([...expected].map((name) => extname(name).toLowerCase()));
     const shipped = readdirSync(root, { recursive: true, encoding: 'utf8' })

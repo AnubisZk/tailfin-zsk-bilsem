@@ -133,7 +133,8 @@ export function airlinerFin(c: Pen, finish: AircraftFinish) {
     c.save();
     c.translate(13.7, 6.6);
     c.transform(port ? 1 : -1, 0, -0.448, -1, 0, 0);
-    emblem(c, finish.airline, 0, 0, 6.17, 3.95, '#f9f8ec', foil);
+    // Each 1024px half of the fin texture spans 21 by 11.2 model units.
+    emblem(c, finish.airline, 0, 0, 6.17, 3.95, '#f9f8ec', foil, 11.2 / 21);
     c.restore();
     c.restore();
   }

@@ -16,6 +16,7 @@ import {
 } from '@/aircraft/finish';
 import { FLEET } from '@/config/fleet.catalog';
 import {
+  CLUB_MARKS,
   CREATOR,
   TAILFIN_MARKS,
   LIVERIES,
@@ -113,6 +114,9 @@ export function LiveryStudio({ id, handle, dismiss }: Props) {
           <fieldset>
             <legend>{t('studio.marks')}</legend>
             <div className="tf-presets">
+              <Button onClick={() => setDraft({ ...draft, ...CLUB_MARKS })}>
+                Altıeylül BİLSEM
+              </Button>
               <Button onClick={() => setDraft({ ...draft, ...TAILFIN_MARKS })}>
                 {TAILFIN_MARKS.airline.text}
               </Button>

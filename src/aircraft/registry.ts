@@ -4,6 +4,7 @@ import type * as THREE from 'three/webgpu';
 import { ASSET_BASE } from '@/config/constants';
 import { FLEET } from '@/config/fleet.catalog';
 import type { AircraftId } from '@/contracts';
+import { loadClubLogo } from './club-logo';
 import { bindAirbusControls } from './models/a350/animation';
 import { bindTransportControls } from './models/c17/animation';
 import { bindCirrusControls } from './models/sr22t/animation';
@@ -43,7 +44,7 @@ export async function loadAirframe<Id extends AircraftId>(
 ): Promise<{ id: Id; frame: Airframe }> {
   if (!Object.hasOwn(AIRCRAFT_MODULES, id)) throw new Error('Unknown aircraft');
   const card = FLEET[id];
-  const module = await AIRCRAFT_MODULES[id].load();
+  const [module] = await Promise.all([AIRCRAFT_MODULES[id].load(), loadClubLogo()]);
   if (bag.isDisposed) throw new Error('Flight closed during aircraft import');
   const frame = await module.assemble({
     ...environment,

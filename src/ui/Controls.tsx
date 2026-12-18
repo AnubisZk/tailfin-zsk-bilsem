@@ -35,7 +35,7 @@ export function Brand({ compact = false }: { compact?: boolean }) {
       </svg>
       <div>
         <strong>
-          TAIL<span>FIN</span>
+          TAIL<span>FIN</span> &amp; ZSK
         </strong>
         {!compact && <small>{t('menu.brand')}</small>}
       </div>

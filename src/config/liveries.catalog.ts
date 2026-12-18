@@ -80,6 +80,16 @@ export const CREATOR: Insignia = {
   x: { visible: true, text: 'gofelixpy' },
 };
 
+/** Altıeylül BİLSEM symbol, relative to the asset root. */
+export const CLUB_LOGO_ASSET = 'brand/altieylul-bilsem-full.png';
+
+/** Factory markings for the Altıeylül BİLSEM fleet. */
+export const CLUB_MARKS: Insignia = {
+  airline: { visible: true, text: 'ALTIEYLÜL BİLSEM' },
+  github: { visible: true, text: 'ZSKpowered' },
+  x: { visible: false, text: '' },
+};
+
 export const TAILFIN_MARKS: Insignia = {
   airline: { visible: true, text: 'TAILFIN' },
   github: { visible: false, text: CREATOR.github.text },

@@ -299,7 +299,8 @@ describe('Flight menu controls', () => {
     const marks = () =>
       screen.queryAllByRole<HTMLInputElement>('textbox').map((input) => input.value);
     const creator = ['FELIX YANG', 'felixpy', 'gofelixpy'];
-    expect(marks()).toEqual(creator);
+    const club = ['ALTIEYLÜL BİLSEM', 'ZSKpowered'];
+    expect(marks()).toEqual(club);
     await press('TAILFIN');
     expect(marks()).toEqual(['TAILFIN']);
     await press('Felix Yang');
@@ -313,8 +314,10 @@ describe('Flight menu controls', () => {
     expect(screen.queryByRole('alert')).toBeNull();
     await user.click(screen.getByRole('switch', { name: 'Show GitHub' }));
     expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'GitHub' }).value).toBe('a--b');
+    await press('Altıeylül BİLSEM');
+    expect(marks()).toEqual(club);
     await press('Reset');
-    expect(marks()).toEqual(creator);
+    expect(marks()).toEqual(club);
     await press('Cancel');
     expect(dismiss).toHaveBeenCalledWith();
     expect(handle.applyFinish).not.toHaveBeenCalled();
